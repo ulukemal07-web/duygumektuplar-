@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Duygu Mektupları — Uzun Metinler</title>
+  <style>
+    body{
+      margin:0; font-family: 'Segoe UI', sans-serif; 
+      background:linear-gradient(to bottom,#fff1f2,#fefce8);
+      display:flex; justify-content:center; align-items:center;
+      min-height:100vh; overflow:hidden;
+    }
+    .container{
+      max-width:900px; width:100%; padding:20px; position:relative; z-index:2;
+    }
+    .card{
+      background:rgba(255,255,255,0.85); padding:24px; border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+    h1{margin:0; color:#b91c1c; font-size:24px;}
+    .buttons{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+    button{
+      padding:8px 14px; border:none; border-radius:10px; cursor:pointer;
+      background:#fb7185; color:#fff; font-size:14px; font-weight:600;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    button:hover{background:#e11d48;}
+    .stage{
+      margin-top:16px; min-height:220px; background:rgba(255,255,255,0.6);
+      border-radius:12px; padding:16px; white-space:pre-wrap;
+      font-size:16px; line-height:1.7; color:#111827;
+    }
+    .hearts{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:1;}
+    .heart{position:absolute;color:rgba(220,38,38,0.25);animation:floatUp linear infinite;}
+    @keyframes floatUp{
+      from{transform:translateY(100vh);opacity:0;}
+      20%{opacity:1;}
+      to{transform:translateY(-10vh);opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="container">
+    <div class="card">
+      <h1>Duygu Mektupları</h1>
+      <div class="buttons">
+        <button data-key="dusun">Beni Düşünürken</button>
+        <button data-key="ozle">Özlerken</button>
+        <button data-key="hayal">Hayal Kurarken</button>
+        <button data-key="uzgun">Üzgünken</button>
+        <button data-key="mutlu">Mutluyken</button>
+        <button data-key="kavga">Kavga Sonrası</button>
+        <button data-key="onemli">Önemli Bir Günde</button>
+        <button data-key="kus">Kuşunu Düşünürken</button>
+        <button data-key="aile">Aileni Özlerken</button>
+        <button data-key="siir">Şiirlerimi Dinledikten Sonra</button>
+        <button data-key="sarki">Şarkı Dinlerken</button>
+        <button data-key="ders">Ders Çalışırken</button>
+      </div>
+      <div class="stage" id="stage">Bir butona bas ve uzun mektup satır satır açılsın...</div>
+    </div>
+  </div>
+
+<script>
+  const letters = {
+    dusun:[
+      "Beni düşündüğünde bil ki aynı anda ben de seni düşünüyorum.",
+      "Düşüncelerin arasında bir yerlerde hep senin yanındayım.",
+      "Gün boyunca aklım seninle, her küçük anında bile bir parçam orada.",
+      "Sana dair hayaller kuruyorum ve bu satırları yazarken hep gülümsüyorum."
+    ],
+    ozle:[
+      "Seni ne kadar özlediğimi kelimelerle anlatmak zor.",
+      "Mesafe arttıkça kalbim sana daha sıkı bağlı hissediyor.",
+      "Her an seni düşündüğümde bir sızı ve bir umut bir arada oluyor.",
+      "Bu satırları okurken bil ki özlemim yanında ve hep seninle."
+    ],
+    hayal:[
+      "Birlikte hayal kurarken aklımdan geçenleri yazıyorum sana.",
+      "Gözlerini kapat ve o anları hayal et: elim elimde, rüzgar saçlarımızda.",
+      "Bazen ulaşamayacağımız hayaller için bile beraber yürüyormuşuz gibi hissediyorum.",
+      "Her hayal bir umut ve seninle her şey daha gerçekçi, daha sıcak."
+    ],
+    uzgun:[
+      "Üzgün olduğunda hislerini paylaşabilirsin, ben buradayım.",
+      "Gözyaşlarını saklama, bu satırlar bir nebze olsun rahatlatabilir.",
+      "Her zor anın yanında bir el, bir ses olsun isterim.",
+      "Senin acını hissediyor ve paylaşmak istiyorum; yalnız değilsin."
+    ],
+    mutlu:[
+      "Mutlu olduğunda gülüşün bana bile yansıyor.",
+      "Senin mutluluğun, dünyamı aydınlatıyor ve içimi ısıtıyor.",
+      "Her küçük sevinç anını paylaşmak, beni de seninle birlikte mutlu ediyor.",
+      "Seninle olmak, her zaman huzur ve neşe getiriyor."
+    ],
+    kavga:[
+      "Kavga sonrası sessizlik bazen zor gelir ama kalbim sana küs kalamaz.",
+      "Her tartışma sevgimizin bir sınavı sadece, affetmek ve anlamak için bir fırsat.",
+      "Sana hissettiklerimi, düşündüklerimi anlatmak isterim; kırgınlıklar geçer.",
+      "Seninle her şey daha anlamlı ve sorunlarımızı aşabiliriz."
+    ],
+    onemli:[
+      "Bugün senin için önemli bir gün ve yanında olamasam da hislerim seninle.",
+      "Bu satırlar, yanında olamasam bile kalbimden geçenleri anlatıyor.",
+      "Her başarı, her özel an seninle daha değerli oluyor.",
+      "Sana en güzel dileklerim ve sevgim bu satırlarda."
+    ],
+    kus:[
+      "Kuşunu düşündüğünde gülümse; ben de gülümsüyorum seninle birlikte.",
+      "Her canlı ve küçük an, sevgini artırıyor ve seni daha özel kılıyor.",
+      "Bu satırlar, sevdiğin kuşun yanında olduğum gibi sana da bir hatırlatma olsun.",
+      "Seni düşündüğümde içim ısınıyor ve huzur buluyorum."
+    ],
+    aile:[
+      "Aileni özlediğin anlarda bu satırlar bir nebze olsun yanında olsun.",
+      "Mesafe ne kadar uzak olursa olsun, bağlarımız hep yakın kalıyor.",
+      "Sana olan sevgim ve aile sevgisi arasında hep bir köprü var.",
+      "Onların özlemi ile benimki birleşiyor ve sana sarılıyor gibi hissediyorum."
+    ],
+    siir:[
+      "Şiirlerimi dinledikten sonra aklında neler geçtiğini merak ediyorum.",
+      "Her dizede sana bir parça his bırakmaya çalışıyorum.",
+      "Satırların arasında gizli mesajlar ve duygular var.",
+      "Umarım hissettiklerimi anlayabilir ve sen de bir tebessüm bulabilirsin."
+    ],
+    sarki:[
+      "Şarkı dinlerken sözlerde beni bulmanı isterim.",
+      "Her melodi seni bana biraz daha yakın kılıyor.",
+      "Ritim ve sözler, duygularımı sana aktarmanın bir yolu.",
+      "Her şarkıda seni düşünmek ve yazdıklarımı hatırlamak istiyorum."
+    ],
+    ders:[
+      "Ders çalışırken yorulursan, bu satırları açıp biraz mola ver.",
+      "Başarı önemlidir ama sağlığın ve huzurun daha değerli.",
+      "Kısa bir ara ver, nefes al, sonra daha güçlü devam et.",
+      "Unutma, ben her zaman yanında olmasam da bu satırlarda seninleyim."
+    ]
+  };
+
+  const stage=document.getElementById('stage');
+  const buttons=document.querySelectorAll('button[data-key]');
+
+  function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+  async function typeText(arr){
+    stage.textContent="";
+    for (let p of arr){
+      for (let i=0;i<p.length;i++){
+        stage.textContent+=p[i];
+        await sleep(35);
+      }
+      stage.textContent+="\n\n";
+      await sleep(400);
+    }
+  }
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const key=btn.getAttribute('data-key');
+      const arr=letters[key]||["(Mektup bulunamadı)"];
+      typeText(arr);
+    });
+  });
+
+  // hearts
+  const hearts=document.getElementById('hearts');
+  function createHeart(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent='❤';
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(12+Math.random()*24)+'px';
+    h.style.animationDuration=(6+Math.random()*4)+'s';
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+  }
+  setInterval(createHeart,500);
+</script>
+</body>
+</html>
